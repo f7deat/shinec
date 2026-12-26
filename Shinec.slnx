@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/api/" />
+  <Folder Name="/api/Api/">
+    <Project Path="api/Api/Shinec.Api.csproj" />
+  </Folder>
+  <Folder Name="/api/Api.Tests/">
+    <Project Path="api/Api.Tests/Shinec.Api.Tests.csproj" />
+  </Folder>
+</Solution>

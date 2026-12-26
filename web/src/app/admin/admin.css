@@ -12,6 +12,15 @@
 .admin-pagination button { padding: 8px; border: 1px solid #ccd5cc; }
 .admin-pagination button:disabled { opacity: .5; }
 .lead-table select { padding: 7px; border: 1px solid #ccd5cc; }
+.lead-table { margin-top: 24px; overflow-x: auto; }
+.lead-table table { min-width: 860px; }
+.lead-edit { display: grid; gap: 8px; min-width: 210px; }
+.lead-edit label { display: grid; gap: 4px; font-size: 12px; }
+.lead-edit input, .lead-edit textarea { width: 100%; padding: 7px; border: 1px solid #ccd5cc; }
+.lead-edit-button { margin-top: 8px; color: var(--admin-green); text-decoration: underline; cursor: pointer; }
+.lead-notes { white-space: pre-wrap; overflow-wrap: anywhere; }
+.table-head { gap: 12px; }
+.table-head h2 { min-width: max-content; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .admin-sidebar nav button { min-height: 44px; padding: 0 12px; display: flex; align-items: center; gap: 10px; color: #bdcbbf; background: transparent; border: 0; text-align: left; cursor: pointer; font-size: 13px; }
 .admin-sidebar nav button svg { width: 17px; }
@@ -73,5 +82,4 @@
   .admin-content { padding: 24px 16px; }
   .admin-stats { grid-template-columns: 1fr; }
   .lead-table { overflow-x: auto; }
-  .lead-table table { min-width: 600px; }
 }

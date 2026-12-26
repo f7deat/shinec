@@ -3,6 +3,9 @@ using System.Net.Http.Json;
 using System.Net.Http.Headers;
 using System.Text;
 using System.Text.Json.Nodes;
+using DocumentFormat.OpenXml.Packaging;
+using DocumentFormat.OpenXml.Spreadsheet;
+using DocumentFormat.OpenXml.Validation;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -211,6 +214,96 @@ public sealed class ApiTests
         Assert.Equal(HttpStatusCode.NoContent, (await editor.DeleteAsync($"/api/v1/land-plots/{id}")).StatusCode);
         list = await visitor.GetFromJsonAsync<JsonObject>("/api/v1/land-plots");
         Assert.Equal(0, list!["total"]!.GetValue<int>());
+    }
+
+    [Fact]
+    public async Task LeadHandlingEnforcesRolesValidationAndConcurrency()
+    {
+        await using var factory = new TestFactory();
+        await factory.AddUser("admin@example.invalid", "Admin");
+        await factory.AddUser("sales@example.invalid", "Sales");
+        await factory.AddUser("editor@example.invalid", "Editor");
+        using var visitor = factory.CreateClient();
+        using var sales = factory.CreateClient();
+        using var editor = factory.CreateClient();
+        using var admin = factory.CreateClient();
+        await SetCsrf(visitor);
+        Assert.Equal(HttpStatusCode.Accepted, (await visitor.PostAsJsonAsync("/api/v1/leads",
+            new { name = "Test", email = "test@example.invalid", phone = "123", consent = true })).StatusCode);
+        await Login(sales, "sales@example.invalid");
+        await Login(editor, "editor@example.invalid");
+        await Login(admin, "admin@example.invalid");
+        var lead = (await sales.GetFromJsonAsync<JsonObject>("/api/v1/leads"))!["items"]![0]!;
+        var id = lead["id"]!.GetValue<int>();
+        var version = lead["handlingVersion"]!.GetValue<Guid>();
+        var path = $"/api/v1/leads/{id}/handling";
+        var handling = new { assignedToEmail = "sales@example.invalid", notes = "Follow up", handlingVersion = version };
+        Assert.Equal(HttpStatusCode.Unauthorized, (await visitor.PatchAsJsonAsync(path, handling)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.PatchAsJsonAsync(path, handling)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await sales.PatchAsJsonAsync(path,
+            new { assignedToEmail = "editor@example.invalid", handlingVersion = version })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await sales.PatchAsJsonAsync(path,
+            new { assignedToEmail = "missing@example.invalid", handlingVersion = version })).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await sales.PatchAsJsonAsync(path,
+            new { notes = new string('x', 4001), handlingVersion = version })).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await sales.PatchAsJsonAsync(path, handling)).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await admin.PatchAsJsonAsync(path, handling)).StatusCode);
+        lead = (await sales.GetFromJsonAsync<JsonObject>("/api/v1/leads"))!["items"]![0]!;
+        Assert.Equal("sales@example.invalid", lead["assignedToEmail"]!.GetValue<string>());
+        Assert.Equal("Follow up", lead["notes"]!.GetValue<string>());
+        var currentVersion = lead["handlingVersion"]!.GetValue<Guid>();
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PatchAsJsonAsync($"/api/v1/leads/{id}/status", new { status = "Đang xử lý" })).StatusCode);
+        Assert.Equal(HttpStatusCode.Conflict, (await admin.PatchAsJsonAsync(path,
+            new { assignedToEmail = (string?)null, notes = "", handlingVersion = currentVersion })).StatusCode);
+        lead = (await sales.GetFromJsonAsync<JsonObject>("/api/v1/leads"))!["items"]![0]!;
+        Assert.Equal(HttpStatusCode.NoContent, (await admin.PatchAsJsonAsync(path,
+            new { assignedToEmail = (string?)null, notes = "", handlingVersion = lead["handlingVersion"]!.GetValue<Guid>() })).StatusCode);
+        lead = (await sales.GetFromJsonAsync<JsonObject>("/api/v1/leads"))!["items"]![0]!;
+        Assert.Null(lead["assignedToEmail"]);
+        Assert.Null(lead["notes"]);
+        Assert.Equal(HttpStatusCode.Forbidden, (await sales.GetAsync("/api/v1/audit-logs")).StatusCode);
+        var audit = await admin.GetFromJsonAsync<JsonObject>("/api/v1/audit-logs");
+        Assert.Equal(3, audit!["total"]!.GetValue<int>());
+        Assert.Contains(audit["items"]!.AsArray(), item => item!["action"]!.GetValue<string>() == "lead.status.updated");
+    }
+
+    [Fact]
+    public async Task LeadExportIsProtectedAuditedAndWritesUntrustedValuesAsText()
+    {
+        await using var factory = new TestFactory();
+        await factory.AddUser("admin@example.invalid", "Admin");
+        await factory.AddUser("sales@example.invalid", "Sales");
+        await factory.AddUser("editor@example.invalid", "Editor");
+        using var visitor = factory.CreateClient();
+        using var sales = factory.CreateClient();
+        using var editor = factory.CreateClient();
+        using var admin = factory.CreateClient();
+        await SetCsrf(visitor);
+        Assert.Equal(HttpStatusCode.Accepted, (await visitor.PostAsJsonAsync("/api/v1/leads",
+            new { name = "=1+1", email = "test@example.invalid", phone = "123", message = "A\u0001B", consent = true })).StatusCode);
+        await Login(sales, "sales@example.invalid");
+        await Login(editor, "editor@example.invalid");
+        await Login(admin, "admin@example.invalid");
+        Assert.Equal(HttpStatusCode.Unauthorized, (await visitor.PostAsync("/api/v1/leads/export", null)).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await editor.PostAsync("/api/v1/leads/export", null)).StatusCode);
+        sales.DefaultRequestHeaders.Remove("X-CSRF-TOKEN");
+        Assert.Equal(HttpStatusCode.BadRequest, (await sales.PostAsync("/api/v1/leads/export", null)).StatusCode);
+        await SetCsrf(sales);
+        var response = await sales.PostAsync("/api/v1/leads/export", null);
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", response.Content.Headers.ContentType!.MediaType);
+        using var stream = new MemoryStream(await response.Content.ReadAsByteArrayAsync());
+        using var document = SpreadsheetDocument.Open(stream, false);
+        Assert.Empty(new OpenXmlValidator().Validate(document));
+        var rows = document.WorkbookPart!.WorksheetParts.Single().Worksheet!.Descendants<Row>().ToArray();
+        Assert.Equal(2, rows.Length);
+        var cells = rows[1].Elements<Cell>().ToArray();
+        Assert.All(cells, cell => { Assert.Equal(CellValues.InlineString, cell.DataType!.Value); Assert.Null(cell.CellFormula); });
+        Assert.Equal("=1+1", cells[1].InnerText);
+        Assert.Equal("AB", cells[8].InnerText);
+        var audit = await admin.GetFromJsonAsync<JsonObject>("/api/v1/audit-logs");
+        Assert.Equal("lead.exported", audit!["items"]![0]!["action"]!.GetValue<string>());
+        Assert.Equal(HttpStatusCode.OK, (await admin.PostAsync("/api/v1/leads/export", null)).StatusCode);
     }
 
     private static async Task SetCsrf(HttpClient client)

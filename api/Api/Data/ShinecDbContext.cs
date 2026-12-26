@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Shinec.Api.Data;
@@ -12,11 +13,18 @@ public sealed class ShinecDbContext(DbContextOptions<ShinecDbContext> options) :
     public DbSet<EsgMetric> EsgMetrics => Set<EsgMetric>();
     public DbSet<EsgDocument> EsgDocuments => Set<EsgDocument>();
     public DbSet<LandPlot> LandPlots => Set<LandPlot>();
+    public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
         builder.Entity<ContactLead>().HasIndex(lead => lead.CreatedAt);
+        builder.Entity<ContactLead>()
+            .HasOne(lead => lead.AssignedTo)
+            .WithMany()
+            .HasForeignKey(lead => lead.AssignedToUserId)
+            .OnDelete(DeleteBehavior.SetNull);
+        builder.Entity<AuditLog>().HasIndex(log => log.CreatedAt);
         builder.Entity<Post>().HasIndex(post => post.Slug).IsUnique();
         builder.Entity<Service>().HasIndex(service => service.Slug).IsUnique();
         builder.Entity<Service>().HasData(
@@ -103,6 +111,20 @@ public sealed class ContactLead
     [MaxLength(120)] public string? ExpectedTime { get; set; }
     [MaxLength(4000)] public string? Message { get; set; }
     [MaxLength(30)] public string Status { get; set; } = "Mới";
+    [MaxLength(450)] public string? AssignedToUserId { get; set; }
+    public IdentityUser? AssignedTo { get; set; }
+    [MaxLength(4000)] public string? Notes { get; set; }
+    [ConcurrencyCheck] public Guid HandlingVersion { get; set; } = Guid.NewGuid();
     public DateTimeOffset ConsentAt { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+}
+
+public sealed class AuditLog
+{
+    public long Id { get; set; }
+    [MaxLength(450)] public required string ActorUserId { get; set; }
+    [MaxLength(80)] public required string Action { get; set; }
+    [MaxLength(80)] public required string EntityType { get; set; }
+    public int? EntityId { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
 }

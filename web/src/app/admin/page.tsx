@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Inbox } from "lucide-react";
 import Link from "next/link";
 import { apiMutation } from "@/lib/api";
@@ -9,22 +9,10 @@ import ServiceManager from "./ServiceManager";
 import EsgMetricManager from "./EsgMetricManager";
 import EsgDocumentManager from "./EsgDocumentManager";
 import LandPlotManager from "./LandPlotManager";
+import LeadManager from "./LeadManager";
+import AuditManager from "./AuditManager";
 import "./admin.css";
 
-type Lead = {
-  id: number;
-  name: string;
-  company: string | null;
-  email: string;
-  phone: string;
-  industry: string | null;
-  area: string | null;
-  expectedTime: string | null;
-  message: string | null;
-  status: string;
-  createdAt: string;
-};
-type LeadPage = { items: Lead[]; total: number; page: number; pageSize: number };
 type User = { email: string; roles: string[] };
 
 export default function AdminPage() {
@@ -32,17 +20,11 @@ export default function AdminPage() {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  const [leads, setLeads] = useState<LeadPage | null>(null);
-  const [page, setPage] = useState(1);
-  const [section, setSection] = useState<"leads" | "posts" | "services" | "esg" | "documents" | "plots">("leads");
+  const [section, setSection] = useState<"leads" | "posts" | "services" | "esg" | "documents" | "plots" | "audit">("leads");
   const canViewLeads = user?.roles.some((role) => role === "Admin" || role === "Sales") ?? false;
   const canEditPosts = user?.roles.some((role) => role === "Admin" || role === "Editor") ?? false;
 
-  const loadLeads = useCallback(async (pageNumber: number) => {
-    const response = await fetch(`/api/v1/leads?page=${pageNumber}`, { cache: "no-store" });
-    if (!response.ok) throw new Error("Không thể tải yêu cầu tư vấn.");
-    setLeads(await response.json() as LeadPage);
-  }, []);
+  const canViewAudit = user?.roles.includes("Admin") ?? false;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,19 +40,6 @@ export default function AdminPage() {
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
   }, []);
-
-  useEffect(() => {
-    if (canViewLeads) {
-      const controller = new AbortController();
-      fetch(`/api/v1/leads?page=${page}`, { cache: "no-store", signal: controller.signal })
-        .then(async (response) => {
-          if (!response.ok) throw new Error("Không thể tải yêu cầu tư vấn.");
-          setLeads(await response.json() as LeadPage);
-        })
-        .catch(() => { if (!controller.signal.aborted) setError("Không thể tải yêu cầu tư vấn."); });
-      return () => controller.abort();
-    }
-  }, [canViewLeads, page]);
 
   async function login(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -100,24 +69,9 @@ export default function AdminPage() {
       const response = await apiMutation("/api/v1/auth/logout", "POST");
       if (!response.ok) throw new Error("Không thể đăng xuất.");
       setUser(null);
-      setLeads(null);
-      setPage(1);
+      setSection("leads");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Không thể kết nối máy chủ.");
-    }
-  }
-
-  async function updateStatus(id: number, status: string) {
-    setError("");
-    setBusy(true);
-    try {
-      const response = await apiMutation(`/api/v1/leads/${id}/status`, "PATCH", { status });
-      if (!response.ok) throw new Error("Không thể cập nhật trạng thái.");
-      await loadLeads(page);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể kết nối máy chủ.");
-    } finally {
-      setBusy(false);
     }
   }
 
@@ -146,39 +100,13 @@ export default function AdminPage() {
           {canEditPosts && <button className={section === "esg" ? "active" : ""} onClick={() => setSection("esg")}>Chỉ số ESG</button>}
           {canEditPosts && <button className={section === "documents" ? "active" : ""} onClick={() => setSection("documents")}>Tài liệu ESG</button>}
           {canEditPosts && <button className={section === "plots" ? "active" : ""} onClick={() => setSection("plots")}>Phân khu</button>}
+          {canViewAudit && <button className={section === "audit" ? "active" : ""} onClick={() => setSection("audit")}>Nhật ký</button>}
         </nav>
       </aside>
       <section className="admin-content">
-        <header><div><small>{user.email}</small><h1>{section === "posts" ? "Tin tức" : section === "services" ? "Dịch vụ" : section === "esg" ? "Chỉ số ESG" : section === "documents" ? "Tài liệu ESG" : section === "plots" ? "Phân khu" : "Yêu cầu tư vấn"}</h1></div><button onClick={logout}>Đăng xuất</button></header>
+        <header><div><small>{user.email}</small><h1>{section === "posts" ? "Tin tức" : section === "services" ? "Dịch vụ" : section === "esg" ? "Chỉ số ESG" : section === "documents" ? "Tài liệu ESG" : section === "plots" ? "Phân khu" : section === "audit" ? "Nhật ký" : "Yêu cầu tư vấn"}</h1></div><button onClick={logout}>Đăng xuất</button></header>
         {error && <p role="alert" className="admin-error">{error}</p>}
-        {section === "posts" && canEditPosts ? <PostManager /> : section === "services" && canEditPosts ? <ServiceManager /> : section === "esg" && canEditPosts ? <EsgMetricManager /> : section === "documents" && canEditPosts ? <EsgDocumentManager /> : section === "plots" && canEditPosts ? <LandPlotManager /> : !canViewLeads ? <p>Tài khoản này không có quyền xem yêu cầu tư vấn. Chọn một mục nội dung để tiếp tục.</p> : (
-          <section className="lead-table" id="leads">
-            <div className="table-head"><h2>Danh sách ({leads?.total ?? "..."})</h2></div>
-            {!leads ? <p className="admin-message">Đang tải dữ liệu...</p> : leads.items.length === 0 ? (
-              <div className="empty-state"><Inbox /><strong>Chưa có yêu cầu tư vấn</strong></div>
-            ) : (
-              <>
-                <table>
-                  <thead><tr><th>Khách hàng</th><th>Nhu cầu</th><th>Trạng thái</th></tr></thead>
-                  <tbody>{leads.items.map((lead) => (
-                    <tr key={lead.id}>
-                      <td><strong>{lead.name}</strong><br />{lead.company || "Đang cập nhật"}<br />{lead.email}<br />{lead.phone}</td>
-                      <td>{lead.industry || "Đang cập nhật"}<br />Diện tích: {lead.area || "Đang cập nhật"}<br />Dự kiến: {lead.expectedTime || "Đang cập nhật"}<br />{lead.message}</td>
-                      <td><label><span className="sr-only">Trạng thái của {lead.name}</span><select disabled={busy} value={lead.status} onChange={(event) => updateStatus(lead.id, event.target.value)}>
-                        <option>Mới</option><option>Đang xử lý</option><option>Hoàn thành</option>
-                      </select></label><br /><small>{new Date(lead.createdAt).toLocaleDateString("vi-VN")}</small></td>
-                    </tr>
-                  ))}</tbody>
-                </table>
-                <div className="admin-pagination">
-                  <button disabled={page === 1} onClick={() => setPage(page - 1)}>Trước</button>
-                  <span>Trang {page}</span>
-                  <button disabled={page * leads.pageSize >= leads.total} onClick={() => setPage(page + 1)}>Sau</button>
-                </div>
-              </>
-            )}
-          </section>
-        )}
+        {section === "posts" && canEditPosts ? <PostManager /> : section === "services" && canEditPosts ? <ServiceManager /> : section === "esg" && canEditPosts ? <EsgMetricManager /> : section === "documents" && canEditPosts ? <EsgDocumentManager /> : section === "plots" && canEditPosts ? <LandPlotManager /> : section === "audit" && canViewAudit ? <AuditManager /> : canViewLeads ? <LeadManager /> : <p>Tài khoản này không có quyền xem yêu cầu tư vấn. Chọn một mục nội dung để tiếp tục.</p>}
       </section>
     </main>
   );

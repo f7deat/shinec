@@ -66,6 +66,13 @@ Không dùng tài khoản hoặc dữ liệu thử nghiệm cho hệ thống th�
 - API chính: `/api/v1/auth/*`, `/api/v1/leads`, `/api/v1/posts`,
   `/api/v1/services`, `/api/v1/esg-metrics`, `/api/v1/esg-documents` và `/api/v1/land-plots`.
   Truy cập lead cần vai trò Admin hoặc Sales; quản lý nội dung cần Admin hoặc Editor.
+- Admin/Sales có thể phân công lead cho tài khoản Admin/Sales bằng email,
+  ghi chú và xuất toàn bộ lead ra Excel. Khi dữ liệu đã thay đổi, cần làm mới
+  và kiểm tra lại trước khi lưu. Tệp xuất chứa dữ liệu cá nhân và được tạo
+  trong bộ nhớ máy chủ; cần kiểm soát quyền truy cập, nơi lưu và dung lượng.
+- Nhật ký `/api/v1/audit-logs` chỉ dành cho Admin và hiện chỉ ghi việc thay đổi
+  trạng thái, phân công/ghi chú và xuất lead; không ghi nội dung ghi chú hay dữ
+  liệu cá nhân của khách hàng. Chưa phải nhật ký đầy đủ cho toàn hệ thống.
 - Các thay đổi dùng cookie phiên và token chống CSRF. Môi trường production
   yêu cầu HTTPS cho cookie. API và frontend phải được triển khai sau cùng một
   origin, với cấu hình proxy và Data Protection phù hợp.
@@ -93,7 +100,7 @@ npm run lint --prefix web
 
 Chưa hoàn thành toàn bộ tài liệu yêu cầu: WYSIWYG, hẹn giờ, đa ngữ, media ảnh,
 quản trị cấu hình, tài khoản và bản vẽ mặt bằng tương tác,
-nhật ký, xuất Excel, email, SEO đầy đủ, bộ kiểm thử Playwright và kiểm thử hiệu năng
+nhật ký toàn hệ thống, email, SEO đầy đủ, bộ kiểm thử Playwright và kiểm thử hiệu năng
 đều chưa có. Không có số hotline, bản đồ quy hoạch hay dữ liệu đối tác chính
 thức. Ảnh và sơ đồ kết nối hiện chỉ mang tính minh họa, không phải hình ảnh
 hay bản đồ thực tế của dự án.

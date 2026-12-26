@@ -306,6 +306,26 @@ public sealed class ApiTests
         Assert.Equal(HttpStatusCode.OK, (await admin.PostAsync("/api/v1/leads/export", null)).StatusCode);
     }
 
+    [Fact]
+    public async Task DbSeederIsIdempotentAndPublishesExpectedContent()
+    {
+        await using var factory = new TestFactory();
+        using var scope = factory.Services.CreateScope();
+        await DbSeeder.SeedAsync(scope.ServiceProvider);
+        await DbSeeder.SeedAsync(scope.ServiceProvider);
+
+        using var visitor = factory.CreateClient();
+        var services = await visitor.GetFromJsonAsync<JsonObject>("/api/v1/services");
+        var plots = await visitor.GetFromJsonAsync<JsonObject>("/api/v1/land-plots");
+        var metrics = await visitor.GetFromJsonAsync<JsonObject>("/api/v1/esg-metrics");
+        var posts = await visitor.GetFromJsonAsync<JsonObject>("/api/v1/posts");
+
+        Assert.Equal(9, services!["total"]!.GetValue<int>());
+        Assert.Equal(8, plots!["total"]!.GetValue<int>());
+        Assert.Equal(6, metrics!["total"]!.GetValue<int>());
+        Assert.Equal(4, posts!["total"]!.GetValue<int>());
+    }
+
     private static async Task SetCsrf(HttpClient client)
     {
         var response = await client.GetFromJsonAsync<JsonObject>("/api/v1/auth/csrf");

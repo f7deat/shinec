@@ -74,6 +74,23 @@ if (args.Contains("--create-admin"))
     return;
 }
 
+if (args.Contains("--seed"))
+{
+    using var scope = app.Services.CreateScope();
+    await DbSeeder.SeedAsync(scope.ServiceProvider);
+    Console.WriteLine("Database seeded.");
+    return;
+}
+
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<ShinecDbContext>();
+    if (db.Database.IsSqlServer())
+    {
+        await DbSeeder.SeedAsync(scope.ServiceProvider);
+    }
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();

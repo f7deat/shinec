@@ -90,7 +90,7 @@ public sealed class ServicesController(ShinecDbContext db) : ControllerBase
 
     private static bool Valid(SaveServiceRequest request)
         => ContentValidation.IsSlug(request.Slug) &&
-           request.Status is "Theo quy hoạch" or "Đang cập nhật" or "Đang vận hành";
+           request.Status is "Theo quy hoạch" or "Đang cập nhật" or "Đang vận hành" or "Sẵn sàng cho thuê";
 
     private static void Apply(Service service, SaveServiceRequest request)
     {

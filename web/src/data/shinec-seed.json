@@ -1,0 +1,591 @@
+{
+  "company": {
+    "name": "Công ty Cổ phần Shinec Gia Lai",
+    "shortName": "Shinec Gia Lai",
+    "projectName": "Cụm công nghiệp số 2 Đak Đoa",
+    "tagline": "Kiến tạo hệ sinh thái công nghiệp xanh & tuần hoàn",
+    "address": "14 Trần Hưng Đạo, Phường Tây Sơn, TP. Pleiku, Gia Lai",
+    "locationShort": "14 Trần Hưng Đạo, Pleiku · Đak Đoa, Gia Lai",
+    "hotlinePrimary": "0975 788 929",
+    "hotlinePrimaryHref": "tel:0975788929",
+    "hotlineSecondary": "+84 97 795 23 68",
+    "hotlineSecondaryHref": "tel:+84977952368",
+    "email": "congtyshinecgialai@gmail.com",
+    "facebook": "https://www.facebook.com/shinecgialai/"
+  },
+  "stats": [
+    {
+      "id": "area",
+      "value": 75,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": " ha",
+      "label": "Tổng quy mô dự án",
+      "detail": "Định hướng CCN sinh thái",
+      "icon": "maximize"
+    },
+    {
+      "id": "green-ratio",
+      "value": 13,
+      "decimals": 0,
+      "prefix": "≥ ",
+      "suffix": "%",
+      "label": "Tỷ lệ phủ xanh & mặt nước",
+      "detail": "~9,75 ha cây xanh & sông hồ",
+      "icon": "trees"
+    },
+    {
+      "id": "investment",
+      "value": 435.8,
+      "decimals": 1,
+      "prefix": "",
+      "suffix": " tỷ",
+      "label": "Tổng vốn đầu tư (VNĐ)",
+      "detail": "Hạ tầng kỹ thuật đồng bộ",
+      "icon": "landmark"
+    },
+    {
+      "id": "industrial-land",
+      "value": 68,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "%",
+      "label": "Đất công nghiệp & dịch vụ",
+      "detail": "Quỹ đất sạch bàn giao nhanh",
+      "icon": "factory"
+    },
+    {
+      "id": "wastewater",
+      "value": 2000,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": " m³",
+      "label": "Xử lý nước thải / ngày đêm",
+      "detail": "Công nghệ sinh học tuần hoàn",
+      "icon": "droplets"
+    },
+    {
+      "id": "monitoring",
+      "value": 24,
+      "decimals": 0,
+      "prefix": "",
+      "suffix": "/7",
+      "label": "Giám sát vận hành & IoT",
+      "detail": "An ninh AI & PCCC tự động",
+      "icon": "shield"
+    }
+  ],
+  "visionHighlights": [
+    {
+      "id": "circular",
+      "title": "Kinh tế tuần hoàn",
+      "description": "Tối ưu vòng đời tài nguyên, tái sử dụng nước sau xử lý cho tưới tiêu cảnh quan và rửa đường nội khu.",
+      "icon": "recycle"
+    },
+    {
+      "id": "green-buffer",
+      "title": "Đệm sinh thái đa tầng",
+      "description": "Hệ thống cây xanh và sông hồ điều hòa tạo vi khí hậu mát mẻ, giảm phát thải nhiệt và bảo vệ cảnh quan cao nguyên.",
+      "icon": "trees"
+    },
+    {
+      "id": "clean-energy",
+      "title": "Năng lượng sạch & Hạ tầng số",
+      "description": "Ưu tiên điện mặt trời áp mái trên nhà xưởng xây sẵn kết hợp cáp quang tốc độ cao và quan trắc thông minh.",
+      "icon": "zap"
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "greenery",
+      "code": "01",
+      "name": "Cây xanh & Cảnh quan",
+      "shortLabel": "Cây xanh",
+      "badge": "Mật độ cao · Đệm sinh thái",
+      "icon": "trees",
+      "accent": "emerald",
+      "image": "/images/eco-industrial-art.jpg",
+      "summary": "Hệ thống công viên cây xanh đa tầng và dải cây xanh cách ly bao quanh toàn bộ ranh giới dự án, tạo lá phổi xanh điều hòa vi khí hậu và kiến tạo môi trường làm việc gần gũi thiên nhiên.",
+      "specs": [
+        { "label": "Tỷ lệ đất cây xanh & mặt nước", "value": "≥ 13% tổng diện tích (~9,75 ha)" },
+        { "label": "Cấu trúc sinh thái", "value": "Cây xanh cách ly, công viên trung tâm & trục đường" },
+        { "label": "Chăm sóc tuần hoàn", "value": "Tưới tiêu từ nguồn nước tái sử dụng đạt chuẩn" }
+      ],
+      "highlights": [
+        "Giảm hiệu ứng đảo nhiệt công nghiệp",
+        "Hấp thụ bụi mịn và tiếng ồn tự nhiên",
+        "Không gian thư giãn cho chuyên gia & công nhân"
+      ]
+    },
+    {
+      "id": "lake",
+      "code": "02",
+      "name": "Sông hồ điều hòa",
+      "shortLabel": "Sông hồ",
+      "badge": "Mặt nước cảnh quan · Chống ngập",
+      "icon": "waves",
+      "accent": "teal",
+      "image": "/images/eco-lake-park.jpg",
+      "summary": "Hồ điều hòa sinh thái kết nối mạch nước tự nhiên, vừa làm điểm nhấn cảnh quan mặt nước đặc trưng vùng Tây Nguyên, vừa điều tiết lưu lượng nước mưa và chống ngập úng cục bộ hiệu quả.",
+      "specs": [
+        { "label": "Chức năng thủy lợi", "value": "Trữ & điều tiết nước mưa toàn cụm công nghiệp" },
+        { "label": "Cảnh quan ven hồ", "value": "Lối dạo bộ sinh thái, thảm cỏ và cây thủy sinh" },
+        { "label": "Quản lý thoát nước", "value": "Tách riêng hoàn toàn mạng lưới nước mưa & nước thải" }
+      ],
+      "highlights": [
+        "Chủ động thích ứng biến đổi khí hậu",
+        "Tạo điểm nhấn kiến trúc mặt nước độc bản",
+        "Hỗ trợ dự trữ nguồn nước sinh thái nội khu"
+      ]
+    },
+    {
+      "id": "wastewater",
+      "code": "03",
+      "name": "Hệ thống xử lý nước thải",
+      "shortLabel": "Nước thải",
+      "badge": "2.000 m³/ngày đêm",
+      "icon": "droplets",
+      "accent": "teal",
+      "image": "/images/eco-industrial-aerial.jpg",
+      "summary": "Nhà máy xử lý nước thải tập trung ứng dụng công nghệ sinh học tiên tiến, đảm bảo nước sau xử lý đạt quy chuẩn môi trường và hướng tới tuần hoàn tái sử dụng tối thiểu 30%.",
+      "specs": [
+        { "label": "Công suất quy hoạch", "value": "2.000 m³/ngày đêm (phân kỳ linh hoạt)" },
+        { "label": "Công nghệ xử lý", "value": "Sinh học kết hợp kiểm soát quan trắc online" },
+        { "label": "Mục tiêu tuần hoàn", "value": "Tái sử dụng ≥ 30% nước sau xử lý" }
+      ],
+      "highlights": [
+        "Đấu nối đồng bộ tới từng lô đất công nghiệp",
+        "Dữ liệu quan trắc tự động kết nối cơ quan quản lý",
+        "Đảm bảo tiêu chuẩn ESG cho doanh nghiệp xuất khẩu"
+      ]
+    },
+    {
+      "id": "fire-safety",
+      "code": "04",
+      "name": "Hệ thống PCCC",
+      "shortLabel": "PCCC",
+      "badge": "Tự động · Phủ 100% khu",
+      "icon": "flame",
+      "accent": "emerald",
+      "image": "/images/eco-factory-rbf.jpg",
+      "summary": "Hệ thống phòng cháy chữa cháy tiêu chuẩn QCVN với trạm bơm áp lực cao, bể dự trữ nước chữa cháy độc lập, mạng lưới họng nước bao phủ mọi tuyến đường và chữa cháy tự động cho nhà xưởng.",
+      "specs": [
+        { "label": "Phạm vi họng nước", "value": "Bao phủ 100% trục giao thông nội khu" },
+        { "label": "Trực vận hành", "value": "Cảm biến cảnh báo & trung tâm PCCC 24/7" },
+        { "label": "Nhà xưởng xây sẵn", "value": "Trang bị Sprinkler & báo cháy địa chỉ tự động" }
+      ],
+      "highlights": [
+        "Kiểm định an toàn định kỳ theo quy định",
+        "Hành lang tiếp cận xe chữa cháy thông thoáng",
+        "Phối hợp tác chiến nhanh với lực lượng địa phương"
+      ]
+    },
+    {
+      "id": "power",
+      "code": "05",
+      "name": "Hệ thống điện lực",
+      "shortLabel": "Điện lực",
+      "badge": "Ổn định · Năng lượng sạch",
+      "icon": "zap",
+      "accent": "emerald",
+      "image": "/images/eco-factory-rbf.jpg",
+      "summary": "Lưới điện trung thế 22kV đấu nối ổn định tận hàng rào doanh nghiệp, ngầm hóa mỹ quan kết hợp định hướng phủ điện mặt trời áp mái trên nhà xưởng xây sẵn nhằm giảm phát thải carbon.",
+      "specs": [
+        { "label": "Nguồn cấp chính", "value": "Lưới điện trung thế 22kV qua trạm biến áp nội khu" },
+        { "label": "Năng lượng tái tạo", "value": "Định hướng phủ điện mặt trời ≥ 40% mái RBF" },
+        { "label": "Thiết kế tuyến", "value": "Ngầm hóa an toàn, bảo vệ cảnh quan xanh" }
+      ],
+      "highlights": [
+        "Nguồn điện kép ổn định cho sản xuất liên tục",
+        "Hỗ trợ doanh nghiệp tiếp cận chứng chỉ năng lượng xanh",
+        "Tối ưu chi phí vận hành nhờ điện mặt trời tại chỗ"
+      ]
+    },
+    {
+      "id": "telecom",
+      "code": "06",
+      "name": "Hạ tầng mạng & Viễn thông",
+      "shortLabel": "Viễn thông",
+      "badge": "Cáp quang · Sẵn sàng IoT",
+      "icon": "wifi",
+      "accent": "teal",
+      "image": "/images/eco-office-commercial.jpg",
+      "summary": "Hạ tầng cáp quang tốc độ cao ngầm hóa đa nhà mạng, vùng phủ sóng 5G và nền tảng IoT sẵn sàng phục vụ nhà máy thông minh (Smart Factory), quản lý năng lượng và camera an ninh AI 24/7.",
+      "specs": [
+        { "label": "Mạng cáp quang", "value": "Băng thông rộng, đa nhà mạng dự phòng" },
+        { "label": "Kết nối thông minh", "value": "Sẵn sàng 5G & cảm biến IoT công nghiệp" },
+        { "label": "An ninh số", "value": "Camera AI kiểm soát cổng & tuyến đường 24/7" }
+      ],
+      "highlights": [
+        "Đáp ứng tự động hóa & dây chuyền sản xuất số",
+        "Kết nối trung tâm điều hành thông minh nội khu",
+        "Ổn định đường truyền cho văn phòng & R&D"
+      ]
+    },
+    {
+      "id": "transport",
+      "code": "07",
+      "name": "Giao thông kết nối",
+      "shortLabel": "Giao thông",
+      "badge": "Container · Liên vùng Gia Lai",
+      "icon": "route",
+      "accent": "emerald",
+      "image": "/images/eco-industrial-aerial.jpg",
+      "summary": "Hệ thống đường nội khu tải trọng lớn, mặt cắt rộng rãi thuận tiện cho xe container lưu thông hai chiều, kết nối nhanh chóng tới Quốc lộ 19, sân bay Pleiku, cảng Quy Nhơn và cửa khẩu quốc tế Lệ Thanh.",
+      "specs": [
+        { "label": "Đường nội khu", "value": "Tải trọng lớn, thiết kế tối ưu cho xe container" },
+        { "label": "Kết nối hàng không", "value": "Liên thông nhanh tới sân bay Pleiku" },
+        { "label": "Cảng biển & Cửa khẩu", "value": "Trục QL19 đi cảng Quy Nhơn & cửa khẩu Lệ Thanh" }
+      ],
+      "highlights": [
+        "Vỉa hè trồng cây xanh đồng bộ, chiếu sáng LED",
+        "Cửa ngõ vùng nguyên liệu nông – lâm sản Tây Nguyên",
+        "Tối ưu thời gian và chi phí logistics xuất khẩu"
+      ]
+    }
+  ],
+  "propertyCategories": [
+    { "id": "all", "label": "Tất cả" },
+    { "id": "industrial_land", "label": "Đất công nghiệp cho thuê" },
+    { "id": "ready_factory", "label": "Nhà xưởng xây sẵn" },
+    { "id": "service_land", "label": "Đất dịch vụ" },
+    { "id": "office", "label": "Văn phòng" },
+    { "id": "commercial", "label": "Khu thương mại" }
+  ],
+  "properties": [
+    {
+      "id": 1,
+      "code": "A1",
+      "slug": "dat-cong-nghiep",
+      "name": "Đất công nghiệp sạch Phân khu A1",
+      "category": "industrial_land",
+      "categoryLabel": "Đất công nghiệp cho thuê",
+      "area": "12,5 ha",
+      "lotSize": "0,5 – 2,0 ha / lô",
+      "status": "Sẵn sàng cho thuê",
+      "priceNote": "Liên hệ nhận báo giá ưu đãi",
+      "image": "/images/eco-industrial-aerial.jpg",
+      "summary": "Quỹ đất đã san nền hoàn chỉnh, hướng tới công nghiệp chế biến nông – lâm sản công nghệ cao và sản xuất sạch.",
+      "features": ["Điện 22kV tận lô", "Đấu nối nước thải", "Đường container"]
+    },
+    {
+      "id": 2,
+      "code": "A2",
+      "slug": "dat-cong-nghiep",
+      "name": "Đất công nghiệp phụ trợ Phân khu A2",
+      "category": "industrial_land",
+      "categoryLabel": "Đất công nghiệp cho thuê",
+      "area": "18,0 ha",
+      "lotSize": "1,0 – 3,5 ha / lô",
+      "status": "Theo quy hoạch",
+      "priceNote": "Linh hoạt theo diện tích thuê",
+      "image": "/images/eco-industrial-art.jpg",
+      "summary": "Phù hợp doanh nghiệp cơ khí chính xác, thiết bị nông nghiệp, hàng tiêu dùng và công nghiệp phụ trợ ít phát thải.",
+      "features": ["Gần trục QL19", "Trụ PCCC toàn tuyến", "Pháp lý minh bạch"]
+    },
+    {
+      "id": 3,
+      "code": "B1",
+      "slug": "nha-xuong-van-phong",
+      "name": "Nhà xưởng xây sẵn (RBF) Module B1",
+      "category": "ready_factory",
+      "categoryLabel": "Nhà xưởng xây sẵn",
+      "area": "4,2 ha",
+      "lotSize": "1.500 – 5.000 m²",
+      "status": "Sẵn sàng cho thuê",
+      "priceNote": "Bàn giao nhanh, tối ưu CAPEX",
+      "image": "/images/eco-factory-rbf.jpg",
+      "summary": "Nhà xưởng tiêu chuẩn xanh, tích hợp thông gió tự nhiên, sẵn sàng điện mặt trời áp mái, PCCC tự động và khu văn phòng.",
+      "features": ["Điện mặt trời áp mái", "Sprinkler tự động", "Văn phòng tích hợp"]
+    },
+    {
+      "id": 4,
+      "code": "C1",
+      "slug": "dat-dich-vu-thuong-mai",
+      "name": "Quỹ đất dịch vụ & Tiện ích C1",
+      "category": "service_land",
+      "categoryLabel": "Đất dịch vụ",
+      "area": "3,8 ha",
+      "lotSize": "Linh hoạt theo nhu cầu",
+      "status": "Sẵn sàng cho thuê",
+      "priceNote": "Vị trí mặt tiền cửa ngõ",
+      "image": "/images/eco-lake-park.jpg",
+      "summary": "Đất dịch vụ phục vụ nhu cầu lưu trú chuyên gia, nhà ăn công nghiệp, showroom thiết bị và tiện ích hỗ trợ doanh nghiệp.",
+      "features": ["Gần hồ điều hòa", "Hạ tầng đồng bộ", "Kết nối cổng chính"]
+    },
+    {
+      "id": 5,
+      "code": "D1",
+      "slug": "khong-gian-lam-viec-dao-tao",
+      "name": "Tòa nhà Văn phòng & Điều hành D1",
+      "category": "office",
+      "categoryLabel": "Văn phòng",
+      "area": "6.500 m² sàn",
+      "lotSize": "100 – 1.200 m² / sàn",
+      "status": "Theo quy hoạch",
+      "priceNote": "Không gian xanh chuẩn LEED",
+      "image": "/images/eco-office-commercial.jpg",
+      "summary": "Văn phòng cho thuê hiện đại, tích hợp coworking, phòng hội nghị quốc tế, trung tâm R&D và đào tạo nhân lực kỹ thuật.",
+      "features": ["Cáp quang & 5G", "Phòng họp chuyên gia", "Thiết kế ánh sáng tự nhiên"]
+    },
+    {
+      "id": 6,
+      "code": "C2",
+      "slug": "thuong-mai-ngan-hang",
+      "name": "Khu thương mại, Showroom & Ngân hàng",
+      "category": "commercial",
+      "categoryLabel": "Khu thương mại",
+      "area": "2,6 ha",
+      "lotSize": "Shophouse & tổ hợp TM",
+      "status": "Theo quy hoạch",
+      "priceNote": "Tâm điểm giao thương nội khu",
+      "image": "/images/eco-office-commercial.jpg",
+      "summary": "Tổ hợp thương mại, ngân hàng, bảo hiểm, trung tâm trưng bày sản phẩm và dịch vụ ẩm thực cho cộng đồng doanh nghiệp.",
+      "features": ["Mặt tiền trục chính", "Tài chính – ngân hàng", "Bãi đỗ xe rộng rãi"]
+    }
+  ],
+  "services": [
+    {
+      "name": "Cho thuê đất công nghiệp đã có hạ tầng",
+      "slug": "dat-cong-nghiep",
+      "status": "Sẵn sàng cho thuê",
+      "summary": "Quỹ đất công nghiệp sạch (68% diện tích dự án), san nền hoàn chỉnh, kết nối trực tiếp điện lực, nước sạch, xử lý nước thải và PCCC."
+    },
+    {
+      "name": "Nhà xưởng xây sẵn & văn phòng cho thuê",
+      "slug": "nha-xuong-van-phong",
+      "status": "Theo quy hoạch",
+      "summary": "Nhà xưởng xây sẵn (RBF) đa dạng diện tích 1.500 - 5.000 m², tích hợp văn phòng điều hành và điện mặt trời áp mái."
+    },
+    {
+      "name": "Đất dịch vụ & trung tâm thương mại",
+      "slug": "dat-dich-vu-thuong-mai",
+      "status": "Theo quy hoạch",
+      "summary": "Phân khu đất dịch vụ, thương mại, showroom, lưu trú chuyên gia và tiện ích phục vụ cộng đồng doanh nghiệp."
+    },
+    {
+      "name": "Cấp điện, nước & xử lý nước thải tuần hoàn",
+      "slug": "dien-nuoc-xu-ly-nuoc-thai",
+      "status": "Theo quy hoạch",
+      "summary": "Hệ thống điện lực ổn định kết hợp năng lượng tái tạo và nhà máy xử lý nước thải tập trung 2.000 m³/ngày đêm."
+    },
+    {
+      "name": "Hạ tầng PCCC, an ninh & mạng viễn thông",
+      "slug": "ha-tang-pccc-vien-thong",
+      "status": "Theo quy hoạch",
+      "summary": "Hệ thống phòng cháy chữa cháy áp lực cao, camera AI 24/7 và hạ tầng mạng cáp quang tốc độ cao toàn khu."
+    },
+    {
+      "name": "Logistics & kho bãi thông minh",
+      "slug": "logistics",
+      "status": "Theo quy hoạch",
+      "summary": "Trung tâm kho vận, bãi container kết nối trực tiếp Quốc lộ 19, sân bay Pleiku và cảng biển Quy Nhơn."
+    },
+    {
+      "name": "Dịch vụ thương mại, tài chính & ngân hàng",
+      "slug": "thuong-mai-ngan-hang",
+      "status": "Theo quy hoạch",
+      "summary": "Kết nối đối tác tài chính, ngân hàng, bảo hiểm và dịch vụ thương mại ngay trong nội khu."
+    },
+    {
+      "name": "Không gian làm việc chung & đào tạo thực nghiệm",
+      "slug": "khong-gian-lam-viec-dao-tao",
+      "status": "Theo quy hoạch",
+      "summary": "Văn phòng chia sẻ (coworking), phòng họp hiện đại và trung tâm đào tạo nghề kỹ thuật địa phương."
+    },
+    {
+      "name": "Hỗ trợ thủ tục pháp lý & đầu tư",
+      "slug": "ho-tro-dau-tu",
+      "status": "Đang vận hành",
+      "summary": "Đồng hành trọn gói từ khảo sát thực địa, giấy chứng nhận đăng ký đầu tư, ĐTM, PCCC đến giấy phép xây dựng."
+    }
+  ],
+  "landPlots": [
+    {
+      "id": 1,
+      "name": "Phân khu Công nghiệp Xanh A1 (Đất công nghiệp)",
+      "area": "12,5 ha (Lô từ 0,5 – 2,0 ha)",
+      "purpose": "Đất công nghiệp sạch, chế biến nông – lâm sản công nghệ cao, đã quy hoạch đồng bộ đường, điện, nước & PCCC.",
+      "status": "Sẵn sàng cho thuê"
+    },
+    {
+      "id": 2,
+      "name": "Phân khu Công nghiệp Phụ trợ A2 (Đất công nghiệp)",
+      "area": "18,0 ha (Lô từ 1,0 – 3,5 ha)",
+      "purpose": "Cơ khí chính xác, thiết bị nông nghiệp, hàng tiêu dùng và công nghiệp phụ trợ ít phát thải.",
+      "status": "Theo quy hoạch"
+    },
+    {
+      "id": 3,
+      "name": "Khu Nhà xưởng xây sẵn (RBF) B1",
+      "area": "4,2 ha (Module 1.500 – 5.000 m²)",
+      "purpose": "Nhà xưởng xây sẵn tiêu chuẩn xanh, tích hợp điện mặt trời áp mái, hệ thống PCCC tự động và văn phòng điều hành.",
+      "status": "Sẵn sàng cho thuê"
+    },
+    {
+      "id": 4,
+      "name": "Khu Đất Dịch vụ & Thương mại C1",
+      "area": "3,8 ha",
+      "purpose": "Đất dịch vụ, trung tâm thương mại, showroom, ngân hàng, nhà hàng và khu lưu trú chuyên gia.",
+      "status": "Sẵn sàng cho thuê"
+    },
+    {
+      "id": 5,
+      "name": "Tòa nhà Văn phòng & Trung tâm Điều hành D1",
+      "area": "1,6 ha (Sàn văn phòng 6.500 m²)",
+      "purpose": "Văn phòng cho thuê, không gian làm việc chung (coworking), trung tâm R&D và đào tạo nhân lực.",
+      "status": "Theo quy hoạch"
+    },
+    {
+      "id": 6,
+      "name": "Khu Logistics & Kho vận thông minh E1",
+      "area": "5,5 ha",
+      "purpose": "Kho ngoại quan, kho lạnh nông sản, bãi container kết nối trực tiếp Quốc lộ 19 và cảng Quy Nhơn.",
+      "status": "Theo quy hoạch"
+    },
+    {
+      "id": 7,
+      "name": "Công viên Cây xanh & Sông hồ Điều hòa G1",
+      "area": "9,75 ha (13% tổng diện tích)",
+      "purpose": "Hệ thống cây xanh đa tầng, sông hồ điều hòa sinh thái, dải cây xanh cách ly và cảnh quan Tây Nguyên.",
+      "status": "Theo quy hoạch"
+    },
+    {
+      "id": 8,
+      "name": "Khu Hạ tầng Kỹ thuật (Nước thải, Điện lực, PCCC, Mạng) T1",
+      "area": "2,4 ha",
+      "purpose": "Nhà máy xử lý nước thải tập trung 2.000 m³/ngày đêm, trạm biến áp, trạm bơm PCCC và trung tâm điều hành mạng IoT.",
+      "status": "Theo quy hoạch"
+    }
+  ],
+  "esgMetrics": [
+    {
+      "id": 1,
+      "name": "Tỷ lệ cây xanh & mặt nước (sông hồ điều hòa)",
+      "pillar": "E",
+      "target": "≥ 13% tổng diện tích (~9,75 ha)",
+      "actual": "Theo quy hoạch 1/500",
+      "reportingPeriod": "2026",
+      "source": "Quy hoạch CCN số 2 Đak Đoa"
+    },
+    {
+      "id": 2,
+      "name": "Xử lý nước thải tập trung & tuần hoàn tái sử dụng",
+      "pillar": "E",
+      "target": "2.000 m³/ngày đêm · Tái sử dụng ≥ 30%",
+      "actual": "Thiết kế cơ sở",
+      "reportingPeriod": "2026",
+      "source": "Hồ sơ hạ tầng kỹ thuật"
+    },
+    {
+      "id": 3,
+      "name": "Năng lượng sạch & điện mặt trời áp mái",
+      "pillar": "E",
+      "target": "Phủ ≥ 40% mái nhà xưởng xây sẵn",
+      "actual": "Định hướng giai đoạn 1",
+      "reportingPeriod": "2026",
+      "source": "Chiến lược ESG Shinec Gia Lai"
+    },
+    {
+      "id": 4,
+      "name": "Tạo việc làm & đào tạo nhân lực địa phương",
+      "pillar": "S",
+      "target": "2.500+ lao động tại Đak Đoa & Gia Lai",
+      "actual": "Đang kết nối đào tạo",
+      "reportingPeriod": "2026",
+      "source": "Kế hoạch phát triển xã hội"
+    },
+    {
+      "id": 5,
+      "name": "An toàn PCCC & sức khỏe nghề nghiệp",
+      "pillar": "S",
+      "target": "100% phân khu đạt chuẩn PCCC tự động",
+      "actual": "Tích hợp từ bước thiết kế",
+      "reportingPeriod": "2026",
+      "source": "Quy chuẩn PCCC QCVN"
+    },
+    {
+      "id": 6,
+      "name": "Quản trị vận hành thông minh & quan trắc IoT",
+      "pillar": "G",
+      "target": "100% trạm quan trắc nước thải & hạ tầng mạng số",
+      "actual": "Đang thiết lập hệ thống",
+      "reportingPeriod": "2026",
+      "source": "Hệ thống quản trị Shinec"
+    }
+  ],
+  "posts": [
+    {
+      "title": "Cụm công nghiệp số 2 Đak Đoa: Định hình mô hình công nghiệp xanh, tuần hoàn tại Gia Lai",
+      "slug": "cum-cong-nghiep-so-2-dak-doa-mo-hinh-cong-nghiep-xanh-tuan-hoan",
+      "summary": "Với quy mô gần 75 ha và 13% diện tích dành cho cây xanh, sông hồ điều hòa, dự án hướng tới hệ sinh thái công nghiệp bền vững giữa cao nguyên.",
+      "category": "Dự án",
+      "publishedAt": "2026-12-24T00:00:00Z"
+    },
+    {
+      "title": "Hạ tầng kỹ thuật đồng bộ: Từ xử lý nước thải, PCCC đến điện lực và mạng viễn thông",
+      "slug": "ha-tang-ky-thuat-dong-bo-nuoc-thai-pccc-dien-luc-vien-thong",
+      "summary": "Hệ thống hạ tầng thiết yếu được đầu tư bài bản giúp doanh nghiệp an tâm sản xuất an toàn, ổn định và đạt chuẩn ESG.",
+      "category": "ESG",
+      "publishedAt": "2026-12-21T00:00:00Z"
+    },
+    {
+      "title": "Đa dạng loại hình bất động sản: Đất công nghiệp, nhà xưởng xây sẵn, đất dịch vụ & văn phòng",
+      "slug": "da-dang-loai-hinh-bat-dong-san-cong-nghiep-nha-xuong-dat-dich-vu-van-phong",
+      "summary": "Đáp ứng linh hoạt nhu cầu từ thuê đất xây dựng nhà máy, nhà xưởng xây sẵn đến văn phòng và khu thương mại dịch vụ.",
+      "category": "Hoạt động",
+      "publishedAt": "2026-12-17T00:00:00Z"
+    },
+    {
+      "title": "Shinec Gia Lai mở cổng tiếp nhận đăng ký khảo sát thực địa cho nhà đầu tư",
+      "slug": "shinec-gia-lai-mo-cong-tiep-nhan-ho-so-khao-sat-nha-dau-tu",
+      "summary": "Quý doanh nghiệp có thể đặt lịch khảo sát trực tiếp hoặc liên hệ hotline 0975 788 929 để nhận hồ sơ năng lực và tư vấn chi tiết.",
+      "category": "Thông báo",
+      "publishedAt": "2026-12-12T00:00:00Z"
+    }
+  ],
+  "esgPillars": [
+    {
+      "letter": "E",
+      "title": "Môi trường",
+      "text": "Cây xanh đa tầng, sông hồ điều hòa, xử lý nước thải tuần hoàn và năng lượng mặt trời áp mái.",
+      "icon": "leaf"
+    },
+    {
+      "letter": "S",
+      "title": "Xã hội",
+      "text": "Việc làm địa phương, đào tạo kỹ thuật, an toàn PCCC và không gian cộng đồng xanh.",
+      "icon": "trees"
+    },
+    {
+      "letter": "G",
+      "title": "Quản trị",
+      "text": "Minh bạch pháp lý, hạ tầng mạng IoT và giám sát vận hành thông minh 24/7.",
+      "icon": "factory"
+    }
+  ],
+  "industries": [
+    "Chế biến nông - lâm sản & thực phẩm",
+    "Thiết bị nông nghiệp",
+    "Cơ khí chính xác & máy móc",
+    "Dệt may xanh",
+    "Hàng tiêu dùng",
+    "Công nghiệp phụ trợ",
+    "Logistics & kho lạnh",
+    "Công nghiệp sạch & năng lượng"
+  ],
+  "investmentSteps": [
+    { "step": 1, "title": "Tư vấn", "desc": "Phân tích nhu cầu & ngành nghề" },
+    { "step": 2, "title": "Khảo sát", "desc": "Tham quan thực địa Đak Đoa" },
+    { "step": 3, "title": "Đăng ký", "desc": "Giữ vị trí & thỏa thuận thuê" },
+    { "step": 4, "title": "Thủ tục", "desc": "Hỗ trợ pháp lý một cửa" },
+    { "step": 5, "title": "Xây dựng", "desc": "Triển khai nhà xưởng chuẩn xanh" },
+    { "step": 6, "title": "Vận hành", "desc": "Kết nối hạ tầng & đồng hành" }
+  ],
+  "connections": [
+    { "label": "Quốc lộ 19", "desc": "Trục huyết mạch Đông – Tây" },
+    { "label": "Sân bay Pleiku", "desc": "Kết nối hàng không nhanh" },
+    { "label": "Cảng Quy Nhơn", "desc": "Cửa ngõ xuất khẩu biển" },
+    { "label": "Cửa khẩu Lệ Thanh", "desc": "Giao thương quốc tế" }
+  ]
+}

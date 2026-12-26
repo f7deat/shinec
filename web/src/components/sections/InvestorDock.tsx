@@ -1,37 +1,60 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, X } from "lucide-react";
-import LeadForm from "./LeadForm";
+import { useEffect, useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
-export default function InvestorDock() {
+export default function InvestorDock({
+  onOpenQuote,
+}: {
+  onOpenQuote: (subject?: string) => void;
+}) {
   const [visible, setVisible] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null);
+
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > window.innerHeight);
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && dialog.current?.open) {
-        event.preventDefault();
-        dialog.current.close();
-      }
-    };
+    const update = () => setVisible(window.scrollY > window.innerHeight * 0.85);
     update();
     window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("keydown", closeOnEscape);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("keydown", closeOnEscape); };
+    return () => window.removeEventListener("scroll", update);
   }, []);
-  return <>
-    <div className={`investor-dock ${visible ? "is-visible" : ""}`} inert={!visible}>
-      <span>SHINEC GIA LAI <b> / </b> ĐỒNG HÀNH CÙNG NHÀ ĐẦU TƯ</span>
-      <a href="#quy-hoach">Mặt bằng</a><a href="#ha-tang">Hạ tầng</a>
-      <button onClick={() => dialog.current?.showModal()}>Đăng ký khảo sát <ArrowUpRight size={16} /></button>
+
+  return (
+    <div
+      className={`fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 items-center gap-3 rounded-full border border-emerald-400/25 bg-[#022C22]/90 py-2 pl-4 pr-2 text-white shadow-[0_18px_45px_-12px_rgba(2,44,34,0.65)] backdrop-blur-xl transition-all duration-300 sm:bottom-5 sm:gap-5 sm:pl-5 ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "pointer-events-none translate-y-6 opacity-0"
+      }`}
+      inert={!visible}
+    >
+      <span className="hidden text-[11px] font-semibold tracking-wider text-emerald-200 md:inline">
+        SHINEC GIA LAI · CCN SỐ 2 ĐAK ĐOA
+      </span>
+      <a
+        href="#bat-dong-san"
+        className="text-xs font-medium text-emerald-50/90 transition hover:text-emerald-300"
+      >
+        Quỹ đất
+      </a>
+      <a
+        href="#ha-tang"
+        className="text-xs font-medium text-emerald-50/90 transition hover:text-emerald-300"
+      >
+        Hạ tầng
+      </a>
+      <a
+        href="#quy-hoach"
+        className="hidden text-xs font-medium text-emerald-50/90 transition hover:text-emerald-300 sm:inline"
+      >
+        Mặt bằng 3D
+      </a>
+      <button
+        type="button"
+        onClick={() => onOpenQuote("Đăng ký khảo sát thực địa CCN số 2 Đak Đoa")}
+        className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-400"
+      >
+        <span>Nhận báo giá</span>
+        <ArrowUpRight size={14} />
+      </button>
     </div>
-    <dialog ref={dialog} className="visit-dialog" aria-labelledby="visit-title">
-      <button className="dialog-close" onClick={() => dialog.current?.close()} aria-label="Đóng"><X /></button>
-      <span className="section-kicker">Kết nối cùng Shinec</span>
-      <h2 id="visit-title">Hẹn một chuyến<br />khảo sát thực địa.</h2>
-      <p>Để lại thông tin, đội ngũ Shinec Gia Lai sẽ liên hệ với bạn.</p>
-      <LeadForm visit />
-    </dialog>
-  </>;
+  );
 }

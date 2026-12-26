@@ -3,30 +3,29 @@
 import { useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-
-type Plot = { id: number; name: string; area: string | null; purpose: string | null; status: string };
-type PlotPage = { items: Plot[]; total: number; pageSize: number };
+import {
+  fetchLandPlotsWithFallback,
+  type LandPlotItem,
+  type PageResult,
+} from "@/lib/public-data";
 
 const statusFilters = ["Tất cả", "Sẵn sàng cho thuê", "Theo quy hoạch"] as const;
 
-export default function LandPlotExplorer() {
-  const [data, setData] = useState<PlotPage | null>(null);
-  const [error, setError] = useState("");
+export default function LandPlotExplorer({
+  onOpenQuote,
+}: {
+  onOpenQuote?: (subject?: string) => void;
+}) {
+  const [data, setData] = useState<PageResult<LandPlotItem> | null>(null);
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [statusFilter, setStatusFilter] = useState<string>("Tất cả");
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/v1/land-plots?page=${page}`, { cache: "no-store", signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error();
-        setData((await response.json()) as PlotPage);
-        setError("");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setError("Không thể tải thông tin phân khu lúc này.");
-      });
+    fetchLandPlotsWithFallback(page, controller.signal)
+      .then((result) => setData(result))
+      .catch(() => {});
     return () => controller.abort();
   }, [page]);
 
@@ -36,15 +35,23 @@ export default function LandPlotExplorer() {
     return data.items.filter((plot) => plot.status === statusFilter);
   }, [data, statusFilter]);
 
-  if (error) return <p role="alert">{error}</p>;
-  if (!data) return <p>Đang tải thông tin phân khu...</p>;
+  if (!data) {
+    return (
+      <p className="mt-4 text-sm text-emerald-100/80">Đang tải thông tin phân khu...</p>
+    );
+  }
 
-  const selected = filteredItems.find((plot) => plot.id === selectedId) ?? filteredItems[0];
+  const selected =
+    filteredItems.find((plot) => plot.id === selectedId) ?? filteredItems[0];
 
   return (
     <>
       <div className="land-header-row">
-        <p>Chọn từng phân khu chức năng được công bố từ cơ sở dữ liệu để xem diện tích và công năng.</p>
+        <p>
+          Chọn từng phân khu chức năng được đồng bộ từ{" "}
+          {data.source === "api" ? "cơ sở dữ liệu .NET Core / EF Core" : "bộ dữ liệu seed quy hoạch"}{" "}
+          để xem diện tích và công năng.
+        </p>
         <div className="land-status-pills" role="tablist" aria-label="Lọc trạng thái phân khu">
           {statusFilters.map((status) => (
             <button
@@ -110,19 +117,28 @@ export default function LandPlotExplorer() {
                   <dd>{selected.status}</dd>
                 </div>
               </dl>
-              <a className="primary-btn" href="#lien-he">
-                Yêu cầu tư vấn phân khu <ArrowRight size={17} />
-              </a>
+              {onOpenQuote ? (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuote(`Phân khu: ${selected.name}`)}
+                  className="primary-btn"
+                >
+                  Yêu cầu tư vấn phân khu <ArrowRight size={17} />
+                </button>
+              ) : (
+                <a className="primary-btn" href="#lien-he">
+                  Yêu cầu tư vấn phân khu <ArrowRight size={17} />
+                </a>
+              )}
             </motion.div>
           </AnimatePresence>
         </div>
       ) : (
-        <>
-          <p>Không có phân khu nào ở trạng thái này.</p>
-          <a className="primary-btn" href="#lien-he">
-            Yêu cầu tư vấn <ArrowRight size={17} />
-          </a>
-        </>
+        <div className="mt-6">
+          <p className="text-sm text-emerald-100/90">
+            Không có phân khu nào ở trạng thái này.
+          </p>
+        </div>
       )}
 
       {data.total > data.pageSize && (
@@ -131,7 +147,10 @@ export default function LandPlotExplorer() {
             Trước
           </button>
           <span>Trang {page}</span>
-          <button disabled={page * data.pageSize >= data.total} onClick={() => setPage(page + 1)}>
+          <button
+            disabled={page * data.pageSize >= data.total}
+            onClick={() => setPage(page + 1)}
+          >
             Sau
           </button>
         </div>

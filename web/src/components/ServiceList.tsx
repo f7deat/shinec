@@ -4,9 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-
-type Service = { name: string; slug: string; summary: string | null; status: string };
-type ServicePage = { items: Service[]; total: number; pageSize: number };
+import { fetchServicesWithFallback, type PageResult, type ServiceItem } from "@/lib/public-data";
 
 const filters = [
   { id: "all", label: "Tất cả" },
@@ -16,32 +14,35 @@ const filters = [
   { id: "infra", label: "Hạ tầng & Hỗ trợ" },
 ] as const;
 
-function matchesFilter(service: Service, filterId: string): boolean {
+function matchesFilter(service: ServiceItem, filterId: string): boolean {
   if (filterId === "all") return true;
   const slug = service.slug.toLowerCase();
   if (filterId === "land") return slug.includes("dat-cong-nghiep");
-  if (filterId === "factory") return slug.includes("nha-xuong") || slug.includes("khong-gian-lam-viec");
-  if (filterId === "commercial") return slug.includes("dat-dich-vu") || slug.includes("thuong-mai") || slug.includes("logistics");
-  return slug.includes("dien-nuoc") || slug.includes("pccc") || slug.includes("ho-tro");
+  if (filterId === "factory")
+    return slug.includes("nha-xuong") || slug.includes("khong-gian-lam-viec");
+  if (filterId === "commercial")
+    return (
+      slug.includes("dat-dich-vu") ||
+      slug.includes("thuong-mai") ||
+      slug.includes("logistics")
+    );
+  return (
+    slug.includes("dien-nuoc") ||
+    slug.includes("pccc") ||
+    slug.includes("ho-tro")
+  );
 }
 
 export default function ServiceList({ compact = false }: { compact?: boolean }) {
-  const [data, setData] = useState<ServicePage | null>(null);
-  const [error, setError] = useState("");
+  const [data, setData] = useState<PageResult<ServiceItem> | null>(null);
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState<string>("all");
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/v1/services?page=${page}`, { cache: "no-store", signal: controller.signal })
-      .then(async (response) => {
-        if (!response.ok) throw new Error();
-        setData((await response.json()) as ServicePage);
-        setError("");
-      })
-      .catch(() => {
-        if (!controller.signal.aborted) setError("Không thể tải sản phẩm và dịch vụ lúc này.");
-      });
+    fetchServicesWithFallback(page, controller.signal)
+      .then((result) => setData(result))
+      .catch(() => {});
     return () => controller.abort();
   }, [page]);
 
@@ -51,7 +52,6 @@ export default function ServiceList({ compact = false }: { compact?: boolean }) 
     return compact && filter === "all" ? filtered.slice(0, 6) : filtered;
   }, [data, filter, compact]);
 
-  if (error) return <p role="alert">{error}</p>;
   if (!data) {
     return (
       <div className="service-list" aria-busy="true">
@@ -64,7 +64,11 @@ export default function ServiceList({ compact = false }: { compact?: boolean }) 
 
   return (
     <>
-      <div className="filter-pills" role="tablist" aria-label="Lọc loại hình bất động sản và dịch vụ">
+      <div
+        className="filter-pills"
+        role="tablist"
+        aria-label="Lọc loại hình bất động sản và dịch vụ"
+      >
         {filters.map((item) => (
           <button
             key={item.id}
@@ -80,7 +84,9 @@ export default function ServiceList({ compact = false }: { compact?: boolean }) 
       </div>
 
       {visibleItems.length === 0 ? (
-        <p>Chưa có hạng mục phù hợp với bộ lọc đã chọn.</p>
+        <p className="mt-8 text-center text-sm text-slate-600">
+          Chưa có hạng mục phù hợp với bộ lọc đã chọn.
+        </p>
       ) : (
         <div className="service-list">
           {visibleItems.map((service, index) => (
@@ -110,13 +116,16 @@ export default function ServiceList({ compact = false }: { compact?: boolean }) 
         </div>
       )}
 
-      {!compact && (
+      {!compact && data.total > data.pageSize && (
         <div className="news-pagination">
           <button disabled={page === 1} onClick={() => setPage(page - 1)}>
             Trước
           </button>
           <span>Trang {page}</span>
-          <button disabled={page * data.pageSize >= data.total} onClick={() => setPage(page + 1)}>
+          <button
+            disabled={page * data.pageSize >= data.total}
+            onClick={() => setPage(page + 1)}
+          >
             Sau
           </button>
         </div>

@@ -1,177 +1,207 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowUpRight,
-  Droplets,
-  Flame,
-  Route,
-  Trees,
-  Wifi,
-  Zap,
-} from "lucide-react";
+import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Reveal } from "@/components/motion/Reveal";
+import { DynamicIcon } from "@/components/ui/IconMap";
+import { shinecSeed, type InfraItem } from "@/lib/public-data";
 
-const infraItems = [
-  {
-    id: "green-water",
-    number: "01",
-    icon: Trees,
-    name: "Cây xanh & Sông hồ",
-    badge: "13% diện tích (~9,75 ha)",
-    summary:
-      "Công viên cây xanh đa tầng kết hợp sông hồ điều hòa giúp điều tiết vi khí hậu, giữ nước tự nhiên và tạo cảnh quan sinh thái đặc trưng cao nguyên.",
-    specs: [
-      { label: "Tỷ lệ cảnh quan", value: "13% tổng diện tích dự án" },
-      { label: "Hồ điều hòa", value: "Tích hợp sông hồ & dải cây xanh cách ly" },
-      { label: "Giá trị tuần hoàn", value: "Tưới tiêu từ nguồn nước tái chế đạt chuẩn" },
-    ],
-  },
-  {
-    id: "wastewater",
-    number: "02",
-    icon: Droplets,
-    name: "Xử lý nước thải",
-    badge: "2.000 m³/ngày đêm",
-    summary:
-      "Nhà máy xử lý nước thải tập trung công nghệ sinh học tiên tiến, giám sát quan trắc tự động 24/7 và định hướng tuần hoàn tái sử dụng nước.",
-    specs: [
-      { label: "Công suất quy hoạch", value: "2.000 m³/ngày đêm" },
-      { label: "Mục tiêu tuần hoàn", value: "Tái sử dụng ≥ 30% nước sau xử lý" },
-      { label: "Giám sát", value: "Quan trắc online kết nối Sở TN&MT" },
-    ],
-  },
-  {
-    id: "fire-safety",
-    number: "03",
-    icon: Flame,
-    name: "Phòng cháy chữa cháy",
-    badge: "Chuẩn QCVN 24/7",
-    summary:
-      "Hệ thống PCCC đồng bộ với trạm bơm chuyên dụng, bể dự trữ nước chữa cháy và mạng lưới trụ cấp nước áp lực cao dọc mọi tuyến đường nội khu.",
-    specs: [
-      { label: "Mạng lưới trụ cứu hỏa", value: "Phủ 100% các trục giao thông nội khu" },
-      { label: "Hệ thống cảnh báo", value: "Cảm biến & trung tâm trực PCCC 24/7" },
-      { label: "Nhà xưởng xây sẵn", value: "Tích hợp Sprinkler & báo cháy tự động" },
-    ],
-  },
-  {
-    id: "power",
-    number: "04",
-    icon: Zap,
-    name: "Điện lực & Năng lượng sạch",
-    badge: "Lưới ổn định + Solar",
-    summary:
-      "Cấp điện liên tục từ lưới điện trung thế kết hợp trạm biến áp nội khu, đồng thời ưu tiên triển khai điện mặt trời áp mái và năng lượng tái tạo.",
-    specs: [
-      { label: "Nguồn cấp", value: "Lưới điện trung thế 22kV đấu nối tận lô" },
-      { label: "Năng lượng tái tạo", value: "Sẵn sàng điện mặt trời áp mái ≥ 40% RBF" },
-      { label: "Hạ tầng tuyến", value: "Ngầm hóa an toàn, mỹ quan công nghiệp xanh" },
-    ],
-  },
-  {
-    id: "network",
-    number: "05",
-    icon: Wifi,
-    name: "Hạ tầng mạng & IoT",
-    badge: "Cáp quang & 5G",
-    summary:
-      "Hạ tầng viễn thông cáp quang ngầm đa nhà mạng tốc độ cao, sẵn sàng cho nhà máy thông minh, camera AI an ninh và điều hành số.",
-    specs: [
-      { label: "Kết nối", value: "Cáp quang băng thông rộng đa nhà mạng" },
-      { label: "Phủ sóng", value: "Hỗ trợ 5G & mạng IoT công nghiệp" },
-      { label: "An ninh thông minh", value: "Camera AI kiểm soát ra vào 24/7" },
-    ],
-  },
-  {
-    id: "traffic",
-    number: "06",
-    icon: Route,
-    name: "Giao thông & Logistics",
-    badge: "Kết nối QL19",
-    summary:
-      "Hệ thống đường nội khu tải trọng lớn, vỉa hè cây xanh và kết nối trực tiếp Quốc lộ 19, sân bay Pleiku, cảng Quy Nhơn, cửa khẩu Lệ Thanh.",
-    specs: [
-      { label: "Giao thông nội khu", value: "Đường trục chính rộng, xe container lưu thông" },
-      { label: "Sân bay Pleiku", value: "Kết nối nhanh phục vụ chuyên gia & hàng hóa" },
-      { label: "Cảng biển & Cửa khẩu", value: "Thông thương cảng Quy Nhơn & Lệ Thanh" },
-    ],
-  },
-] as const;
+const infraItems = shinecSeed.infrastructure as InfraItem[];
 
-export default function InfraShowcase() {
+export default function InfraShowcase({
+  onOpenQuote,
+}: {
+  onOpenQuote?: (subject?: string) => void;
+}) {
   const [activeId, setActiveId] = useState<string>(infraItems[0].id);
   const current = infraItems.find((item) => item.id === activeId) ?? infraItems[0];
 
   return (
-    <section className="infra-section" id="ha-tang">
-      <div className="section">
-        <div className="infra-heading">
-          <div>
-            <div className="section-kicker">Hệ sinh thái &amp; Hạ tầng kỹ thuật</div>
-            <h2>
-              Cây xanh, sông hồ &amp; hạ tầng
-              <br />
-              <em>đồng bộ chuẩn xanh.</em>
-            </h2>
+    <section
+      id="ha-tang"
+      className="relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F0FDF4]/80 to-[#F8FAFC] py-20 sm:py-28"
+    >
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-6">
+        <Reveal>
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <div className="section-kicker">Hạ tầng kỹ thuật đồng bộ</div>
+              <h2 className="text-3xl font-bold leading-[1.15] tracking-[-0.025em] text-emerald-950 sm:text-4xl lg:text-[44px]">
+                7 hạng mục hạ tầng cốt lõi{" "}
+                <span className="text-teal-600">chuẩn công nghiệp xanh</span>
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-slate-600">
+              Chọn từng hạng mục bên dưới để khám phá thông số thiết kế, khả năng đáp ứng sản xuất và định hướng phát triển bền vững toàn khu.
+            </p>
           </div>
-          <p className="infra-subcopy">
-            Chọn từng hạng mục hạ tầng để xem thông số thiết kế, định hướng vận hành tuần hoàn và khả năng đáp ứng sản xuất.
-          </p>
-        </div>
+        </Reveal>
 
-        <div className="infra-tabs" role="tablist" aria-label="Các hạng mục hạ tầng kỹ thuật">
+        {/* 7 Interactive Infrastructure Cards/Tabs */}
+        <div
+          role="tablist"
+          aria-label="7 hạng mục hạ tầng kỹ thuật đồng bộ"
+          className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7"
+        >
           {infraItems.map((item) => {
-            const Icon = item.icon;
             const selected = item.id === current.id;
+            const isTeal = item.accent === "teal";
             return (
               <button
                 key={item.id}
                 type="button"
                 role="tab"
                 aria-selected={selected}
-                className={selected ? "infra-tab is-active" : "infra-tab"}
                 onClick={() => setActiveId(item.id)}
+                className={`group relative flex flex-col items-start gap-2.5 rounded-2xl border p-4 text-left transition-all duration-200 ${
+                  selected
+                    ? isTeal
+                      ? "border-teal-600 bg-gradient-to-br from-teal-600 to-emerald-800 text-white shadow-[0_14px_30px_-10px_rgba(13,148,136,0.48)] -translate-y-0.5"
+                      : "border-emerald-700 bg-gradient-to-br from-emerald-600 to-emerald-900 text-white shadow-[0_14px_30px_-10px_rgba(5,150,105,0.48)] -translate-y-0.5"
+                    : "border-emerald-900/10 bg-white text-slate-800 shadow-[0_4px_16px_-10px_rgba(6,78,59,0.12)] hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-[0_12px_24px_-12px_rgba(5,150,105,0.25)]"
+                }`}
               >
-                <span className="infra-tab-top">
-                  <Icon size={20} />
-                  <span>{item.number}</span>
+                <div className="flex w-full items-center justify-between">
+                  <span
+                    className={`grid h-9 w-9 place-items-center rounded-xl transition-colors ${
+                      selected
+                        ? "bg-white/20 text-white"
+                        : isTeal
+                          ? "bg-teal-50 text-teal-700 group-hover:bg-teal-100"
+                          : "bg-emerald-50 text-emerald-700 group-hover:bg-emerald-100"
+                    }`}
+                  >
+                    <DynamicIcon name={item.icon} size={18} />
+                  </span>
+                  <span
+                    className={`text-[11px] font-bold tabular-nums ${
+                      selected ? "text-emerald-100" : "text-slate-400"
+                    }`}
+                  >
+                    {item.code}
+                  </span>
+                </div>
+                <strong className="text-[13px] font-semibold leading-snug">
+                  {item.shortLabel}
+                </strong>
+                <span
+                  className={`line-clamp-1 text-[10.5px] ${
+                    selected ? "text-emerald-100/90" : "text-slate-500"
+                  }`}
+                >
+                  {item.badge}
                 </span>
-                <strong>{item.name}</strong>
-                <small>{item.badge}</small>
               </button>
             );
           })}
         </div>
 
+        {/* Active Detail Showcase Card */}
         <AnimatePresence mode="wait">
           <motion.div
             key={current.id}
-            className="infra-detail-card"
             role="tabpanel"
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 overflow-hidden rounded-3xl border border-emerald-900/10 bg-white shadow-[0_24px_55px_-26px_rgba(6,78,59,0.22)]"
           >
-            <div className="infra-detail-main">
-              <span className="panel-kicker">
-                {current.number} / 06 · {current.badge}
-              </span>
-              <h3>{current.name}</h3>
-              <p>{current.summary}</p>
-              <a className="text-link" href="#lien-he">
-                Nhận tài liệu kỹ thuật hạ tầng <ArrowUpRight size={16} />
-              </a>
-            </div>
-            <dl className="infra-detail-specs">
-              {current.specs.map((spec) => (
-                <div key={spec.label}>
-                  <dt>{spec.label}</dt>
-                  <dd>{spec.value}</dd>
+            <div className="grid lg:grid-cols-[0.95fr_1.05fr]">
+              {/* Visual Side */}
+              <div className="group relative min-h-[260px] overflow-hidden bg-emerald-950 lg:min-h-[380px]">
+                <Image
+                  src={current.image}
+                  alt={current.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 48vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#022C22]/80 via-[#022C22]/20 to-transparent" />
+                <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 shadow-sm backdrop-blur-md">
+                  <DynamicIcon name={current.icon} size={14} className="text-emerald-600" />
+                  Hạng mục {current.code} / 07
                 </div>
-              ))}
-            </dl>
+                <div className="absolute bottom-5 left-5 right-5 text-white">
+                  <span className="inline-block rounded-full bg-emerald-500/30 px-3 py-1 text-[11px] font-semibold backdrop-blur-md">
+                    {current.badge}
+                  </span>
+                  <h3 className="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">
+                    {current.name}
+                  </h3>
+                </div>
+              </div>
+
+              {/* Detail Specs Side */}
+              <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-10">
+                <div>
+                  <p className="text-[15px] leading-relaxed text-slate-600">
+                    {current.summary}
+                  </p>
+
+                  {/* Spec rows */}
+                  <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+                    {current.specs.map((spec) => (
+                      <div
+                        key={spec.label}
+                        className="rounded-2xl border border-emerald-100 bg-[#F0FDF4]/60 p-4"
+                      >
+                        <dt className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-700">
+                          {spec.label}
+                        </dt>
+                        <dd className="mt-1.5 text-[13px] font-semibold leading-snug text-slate-900">
+                          {spec.value}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+
+                  {/* Highlights */}
+                  <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
+                    {current.highlights.map((highlight) => (
+                      <li
+                        key={highlight}
+                        className="flex items-start gap-2 text-[13px] font-medium text-slate-700"
+                      >
+                        <CheckCircle2
+                          size={16}
+                          className="mt-0.5 shrink-0 text-emerald-600"
+                        />
+                        <span>{highlight}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-slate-100 pt-6">
+                  {onOpenQuote ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenQuote(`Tài liệu kỹ thuật hạ tầng: ${current.name}`)
+                      }
+                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-[0_10px_24px_-8px_rgba(5,150,105,0.5)] transition hover:bg-emerald-900"
+                    >
+                      Nhận hồ sơ kỹ thuật
+                      <ArrowUpRight size={16} />
+                    </button>
+                  ) : (
+                    <a
+                      href="#lien-he"
+                      className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
+                    >
+                      Nhận hồ sơ kỹ thuật
+                      <ArrowUpRight size={16} />
+                    </a>
+                  )}
+                  <span className="text-xs font-medium text-slate-500">
+                    Tiêu chuẩn hạ tầng đồng bộ theo quy hoạch 1/500
+                  </span>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </AnimatePresence>
       </div>

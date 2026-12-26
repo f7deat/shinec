@@ -2,18 +2,11 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { motion } from "motion/react";
-
-type Metric = {
-  id: number;
-  name: string;
-  pillar: string;
-  target: string | null;
-  actual: string | null;
-  reportingPeriod: string | null;
-  source: string | null;
-};
-
-type MetricPage = { items: Metric[]; total: number; pageSize: number };
+import {
+  fetchEsgMetricsWithFallback,
+  type EsgMetricItem,
+  type PageResult,
+} from "@/lib/public-data";
 
 const pillarTabs = [
   { id: "ALL", label: "Tất cả chỉ số" },
@@ -23,16 +16,13 @@ const pillarTabs = [
 ] as const;
 
 export default function EsgMetricsPreview() {
-  const [data, setData] = useState<MetricPage | null>(null);
+  const [data, setData] = useState<PageResult<EsgMetricItem> | null>(null);
   const [pillar, setPillar] = useState<string>("ALL");
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/v1/esg-metrics?page=1", { cache: "no-store", signal: controller.signal })
-      .then(async (res) => {
-        if (!res.ok) return;
-        setData((await res.json()) as MetricPage);
-      })
+    fetchEsgMetricsWithFallback(1, controller.signal)
+      .then((result) => setData(result))
       .catch(() => {});
     return () => controller.abort();
   }, []);
@@ -52,7 +42,11 @@ export default function EsgMetricsPreview() {
           <span className="panel-kicker">CHỈ SỐ ESG CÔNG BỐ</span>
           <h3>Cam kết đo lường &amp; minh bạch</h3>
         </div>
-        <div className="filter-pills" role="tablist" aria-label="Lọc chỉ số theo trụ cột ESG">
+        <div
+          className="filter-pills"
+          role="tablist"
+          aria-label="Lọc chỉ số theo trụ cột ESG"
+        >
           {pillarTabs.map((tab) => (
             <button
               key={tab.id}

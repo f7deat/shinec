@@ -2,10 +2,15 @@
 
 import { useState } from "react";
 import { MotionConfig, motion } from "motion/react";
-import { apiMutation } from "@/lib/api";
 import NewsList from "@/components/NewsList";
 import ServiceList from "@/components/ServiceList";
 import LandPlotExplorer from "@/components/LandPlotExplorer";
+import Masterplan from "@/components/3d/Masterplan";
+import Story from "@/components/motion/Story";
+import InvestorDock from "@/components/sections/InvestorDock";
+import EsgFocus from "@/components/sections/EsgFocus";
+import InfraShowcase from "@/components/sections/InfraShowcase";
+import LeadForm from "@/components/sections/LeadForm";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -17,6 +22,7 @@ import {
   Phone,
   TreePine,
   X,
+  ArrowUpRight,
 } from "lucide-react";
 
 const stats = [
@@ -35,52 +41,16 @@ const esg = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [submitted, setSubmitted] = useState(false);
-  const [error, setError] = useState("");
-  const [sending, setSending] = useState(false);
-
-  async function submitLead(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const data = new FormData(form);
-
-    setSubmitted(false);
-    setError("");
-    setSending(true);
-    try {
-      const response = await apiMutation("/api/v1/leads", "POST", {
-          name: data.get("name"),
-          company: data.get("company"),
-          email: data.get("email"),
-          phone: data.get("phone"),
-          industry: data.get("industry"),
-          area: data.get("area"),
-          expectedTime: data.get("expectedTime"),
-          message: data.get("message"),
-          consent: data.get("consent") === "on",
-      });
-      if (!response.ok) throw new Error(response.status === 429
-        ? "Bạn đã gửi quá nhiều yêu cầu. Vui lòng thử lại sau."
-        : "Không thể gửi yêu cầu. Vui lòng kiểm tra thông tin và thử lại.");
-      setSubmitted(true);
-      form.reset();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Không thể gửi yêu cầu lúc này. Vui lòng thử lại.");
-    } finally {
-      setSending(false);
-    }
-  }
-
   return (
     <MotionConfig reducedMotion="user"><main>
       <header className="site-header">
-        <a className="brand" href="#" aria-label="Shinec Gia Lai">
-          <span className="brand-mark">S</span>
-          <span><strong>SHINEC</strong><small>GIA LAI</small></span>
+        <a className="brand brand-logo" href="#" aria-label="Đak Đoa Industrial Cluster - Shinec Gia Lai">
+          <Image src="/dakdoa-logo.png" alt="Đak Đoa Industrial Cluster" width={2583} height={458} priority />
         </a>
-        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Điều hướng chính">
-          <a href="#gioi-thieu">Giới thiệu</a>
-          <a href="#dich-vu">Sản phẩm – Dịch vụ</a>
+        <nav className={menuOpen ? "nav nav-open" : "nav"} aria-label="Điều hướng chính" onClick={() => setMenuOpen(false)}>
+          <a href="#gioi-thieu">Dự án</a>
+          <a href="#quy-hoach">Mặt bằng</a>
+          <a href="#ha-tang">Hạ tầng</a>
           <Link href="/esg">ESG</Link>
           <a href="#tin-tuc">Tin tức</a>
           <a href="#lien-he">Liên hệ</a>
@@ -96,18 +66,19 @@ export default function Home() {
       <section className="hero">
         <div className="hero-bg" />
         <div className="hero-overlay" />
-        <div className="contour contour-one" />
-        <div className="contour contour-two" />
+        <div className="hero-grid" aria-hidden="true" />
+        <div className="hero-strata" aria-hidden="true"><div className="strata strata-one" /><div className="strata strata-two" /><div className="strata strata-three" /></div>
         <motion.div className="hero-content" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
-          <div className="eyebrow"><span /> Cụm công nghiệp số 2 Đak Đoa</div>
-          <h1>Cụm công nghiệp sinh thái<br /><em>giữa cao nguyên</em></h1>
-          <p>Phát triển cùng thiên nhiên</p>
+          <div className="eyebrow"><span /> GIA LAI, VIỆT NAM · THE CENTRAL HIGHLANDS</div>
+          <h1>Đánh thức<br />tiềm năng <em>cao nguyên.</em></h1>
+          <p>Cụm công nghiệp số 2 Đak Đoa — nơi tầm nhìn đầu tư gặp gỡ tương lai phát triển xanh.</p>
           <div className="hero-actions">
-            <a className="primary-btn" href="#lien-he">Đăng ký thuê đất <ArrowRight size={18} /></a>
-            <a className="outline-btn" href="#quy-hoach">Khám phá quy hoạch</a>
+            <a className="primary-btn" href="#quy-hoach">Khám phá mặt bằng 3D <ArrowUpRight size={18} /></a>
+            <a className="outline-btn" href="#lien-he">Yêu cầu hồ sơ năng lực <ArrowRight size={17} /></a>
           </div>
         </motion.div>
-        <div className="hero-location"><MapPin size={16} /> Xã Đak Đoa, tỉnh Gia Lai · Ảnh minh họa</div>
+        <div className="hero-location"><MapPin size={16} /> ĐAK ĐOA, GIA LAI <span> / ẢNH MINH HỌA</span></div>
+        <div className="hero-index">SCROLL TO EXPLORE <span>↓</span></div>
       </section>
 
       <section className="stats" aria-label="Số liệu dự án">
@@ -132,6 +103,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Story />
+
       <section className="esg-section section" id="esg">
         <div className="section-heading centered">
           <div className="section-kicker">Phát triển bền vững</div>
@@ -148,13 +121,15 @@ export default function Home() {
             </motion.article>
           ))}
         </div>
+        <EsgFocus />
       </section>
 
       <section className="connection section">
         <div className="section-copy">
           <div className="section-kicker">Kết nối chiến lược</div>
           <h2>Mở ra cửa ngõ<br /><em>đến thị trường</em></h2>
-          <p>Nằm gần Quốc lộ 19, liên thông cảng Quy Nhơn, sân bay Pleiku và cửa khẩu Lệ Thanh.</p>
+          <p>Kết nối đến Quốc lộ 19, sân bay Pleiku, cảng Quy Nhơn, cửa khẩu Lệ Thanh và vùng nguyên liệu Tây Nguyên.</p>
+          <div className="connect-tags"><span>QL19</span><span>Sân bay Pleiku</span><span>Cảng Quy Nhơn</span><span>Cửa khẩu Lệ Thanh</span></div>
         </div>
         <div className="connection-map" aria-label="Sơ đồ kết nối vùng">
           <svg viewBox="0 0 700 360" role="img" aria-label="Bản đồ kết nối">
@@ -177,8 +152,13 @@ export default function Home() {
           </div>
           <span className="planning-status">Bản vẽ đang cập nhật</span>
         </div>
-        <LandPlotExplorer />
+        <p className="planning-intro">Khám phá các chức năng dự kiến trong không gian công nghiệp hướng tới phát triển bền vững.</p>
+        <Masterplan />
+        <p className="planning-disclaimer">Mô hình chỉ mang tính minh họa ý tưởng, không phản ánh vị trí, diện tích hay ranh giới quy hoạch thực tế. Bản vẽ chính thức đang cập nhật.</p>
+        <div className="published-plots"><h3>Thông tin phân khu được công bố</h3><LandPlotExplorer /></div>
       </section>
+
+      <InfraShowcase />
 
       <section className="services section" id="dich-vu">
         <div className="section-heading centered">
@@ -228,17 +208,7 @@ export default function Home() {
           <p>Đội ngũ Shinec Gia Lai sẵn sàng tư vấn giải pháp đầu tư phù hợp.</p>
           <div className="hotline"><Phone size={19} /><span><small>Hotline</small><strong>Đang cập nhật</strong></span></div>
         </div>
-        <form className="lead-form" onSubmit={submitLead}>
-          <div className="form-row"><label>Họ và tên<input required maxLength={120} name="name" placeholder="Nhập họ tên" /></label><label>Công ty<input maxLength={200} name="company" placeholder="Tên công ty" /></label></div>
-          <div className="form-row"><label>Email<input required maxLength={254} type="email" name="email" placeholder="email@company.com" /></label><label>Điện thoại<input required maxLength={40} type="tel" name="phone" placeholder="Số điện thoại" /></label></div>
-          <div className="form-row"><label>Ngành nghề<input maxLength={200} name="industry" placeholder="Ngành dự kiến" /></label><label>Diện tích cần thuê<input maxLength={120} name="area" placeholder="m²" /></label></div>
-          <label>Thời gian dự kiến<input maxLength={120} name="expectedTime" placeholder="Thời gian dự kiến" /></label>
-          <label>Nội dung<textarea maxLength={4000} name="message" placeholder="Thông tin bạn muốn tư vấn" rows={3} /></label>
-          <label className="consent"><input type="checkbox" name="consent" required /> Tôi đồng ý cho Shinec Gia Lai xử lý dữ liệu cá nhân.</label>
-          {submitted && <p className="form-success" role="status">Yêu cầu đã được ghi nhận.</p>}
-          {error && <p className="form-error" role="alert">{error}</p>}
-          <button className="primary-btn" disabled={sending} type="submit">{sending ? "Đang gửi..." : "Gửi yêu cầu tư vấn"} <ArrowRight size={17} /></button>
-        </form>
+        <LeadForm />
       </section>
 
       <footer>
@@ -250,6 +220,7 @@ export default function Home() {
         </div>
         <div className="footer-bottom"><span>© 2026 Công ty Cổ phần Shinec Gia Lai</span><span>Chính sách bảo mật · Điều khoản sử dụng</span></div>
       </footer>
+      <InvestorDock />
     </main></MotionConfig>
   );
 }

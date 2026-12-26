@@ -85,7 +85,22 @@ Không dùng tài khoản hoặc dữ liệu thử nghiệm cho hệ thống th�
   dạng tệp đính kèm. Chỉ tài liệu được xuất bản mới công khai; việc xóa là xóa
   mềm nên dữ liệu vẫn nằm trong cơ sở dữ liệu và bản sao lưu.
 - Phân khu được chọn từ danh sách công bố; hình học và bản vẽ mặt bằng thực tế
-  chưa có và không được suy đoán từ danh sách.
+  chưa có và không được suy đoán từ danh sách. Mô hình 3D trên trang chủ chỉ
+  minh họa các loại chức năng, không đại diện cho vị trí hoặc diện tích thực tế.
+- 3D sử dụng `three` và `@react-three/fiber`, được tải khi người dùng mở mô hình;
+  thiết bị không hỗ trợ WebGL hoặc bật giảm chuyển động dùng danh sách phân khu.
+  Hồ sơ năng lực, khoảng cách kết nối và các chỉ số chưa công bố cần được xác
+  minh trước khi cung cấp; nút hồ sơ hiện dẫn tới biểu mẫu tư vấn.
+
+### Kiểm thử giao diện và hiệu năng
+
+Chạy frontend và API như hướng dẫn trên, kiểm tra trang chủ ở desktop và mobile,
+thử mở/xoay/zoom mô hình, chọn phân khu bằng bàn phím, cuộn ngang hạ tầng,
+mở hộp thoại khảo sát và gửi biểu mẫu. Kiểm tra thêm với tùy chọn hệ điều hành
+giảm chuyển động và khi WebGL không khả dụng. Trong Chrome DevTools, dùng
+Lighthouse (mobile và desktop) và Performance để đo LCP, CLS, thời gian xử lý
+cuộn và khung hình; so sánh trước/sau khi mở 3D, bật CPU throttling để kiểm tra
+thiết bị yếu. Kiểm thử với API hoạt động và ngắt API để kiểm tra trạng thái lỗi.
 
 Kiểm tra build:
 
